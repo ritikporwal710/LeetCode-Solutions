@@ -14,20 +14,22 @@
  * }
  */
 class Solution {
-    List<Integer> ans = new ArrayList<>();
-    int level =1;
-    void generate(TreeNode root, int curLevel){
-        if(root == null) return; 
-        if(curLevel == level){
-            level++;
+    List<Integer> ans = new ArrayList<>(); 
+    int level = 0; 
+    public void goRight(TreeNode root, int curLevel){
+        if(level < curLevel){
             ans.add(root.val);
+            level++;
         }
-
-            generate(root.right, curLevel+1);
-            generate(root.left, curLevel+1);
+        if(root.right != null) goRight(root.right, curLevel+1);
+        if(root.left != null) goRight(root.left, curLevel+1);
     }
+
     public List<Integer> rightSideView(TreeNode root) {
-        generate(root, 1); 
+        
+        if(root == null) return ans; 
+        goRight(root, 1);
+
         return ans; 
     }
 }
